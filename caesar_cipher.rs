@@ -42,12 +42,26 @@ fn main(){
     let key = key.trim().parse::<i32>().unwrap();
 
     let mut plaintext = String::new();
-    print!("Enter plaintext: ");
+    print!("Enter text: ");
     io::stdout().flush().unwrap();
     io::stdin().read_line(&mut plaintext).unwrap();
     plaintext = plaintext.trim().to_string();
 
-    encrypt(&mut plaintext, &key);
+    let mut ch = String::new();
+    print!("Wanna encrypt or decrypt (e/d): ");
+    io::stdout().flush().unwrap();
+    io::stdin().read_line(&mut ch).unwrap();
+    let ch = ch.trim().chars().next().unwrap();
 
-    decrypt(&mut plaintext, &key);
+    if ch == 'e'{
+        encrypt(&mut plaintext, &key);
+        println!("Encrypted text: {}", plaintext);
+    }
+    else if ch == 'd'{
+        decrypt(&mut plaintext, &key);
+        println!("Decrypted text: {}", plaintext);
+    }
+    else{
+        println!("Invalid choice");
+    }
 }
