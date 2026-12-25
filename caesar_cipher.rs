@@ -17,11 +17,11 @@ fn encrypt(plaintext: &mut String, key: &i32){
     *plaintext = encrypted;
 }
 
-fn decrypt(plaintext: &mut String, key: &i32){
+fn decrypt(ciphertext: &mut String, key: &i32){
     let mut decrypted = String::new();
     let shift = key.rem_euclid(26) as u8;
 
-    for ch in plaintext.chars(){
+    for ch in ciphertext.chars(){
         let mut new_ch = ch;
         if ch.is_ascii_uppercase(){
             new_ch = (b'A' + (ch as u8 - b'A' + 26 - shift) % 26) as char;
@@ -31,7 +31,7 @@ fn decrypt(plaintext: &mut String, key: &i32){
         }
         decrypted.push(new_ch);
     }
-    *plaintext = decrypted;
+    *ciphertext = decrypted;
 }
 
 fn main(){
