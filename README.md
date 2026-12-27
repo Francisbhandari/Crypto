@@ -11,7 +11,7 @@ To compile the files:
 rustc filename.rs -o filename
 ```
 
-This creates and executable named `filename`.
+This creates an executable named `filename`.
 
 To run this executable:
 ```bash
@@ -20,6 +20,7 @@ To run this executable:
 
 Algorithms added till now:
 | Names |
------------
+|-----------|
 | [Caesar Cipher](caesar_cipher.rs) |
 | [Vigenere Cipher](vigenere_cipher.rs) |
+| [Playfair Cipher](playfair_cipher.rs) |
